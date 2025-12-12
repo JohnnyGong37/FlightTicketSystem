@@ -23,6 +23,20 @@ public class UserController {
         return Result.success();
     }
 
+    //登录验证
+    @GetMapping("/login")
+    public Result login(@RequestBody User user) {
+        User loggedInUser = userService.authenticateUser(user.getId(), user.getPassword());
+        if (loggedInUser != null)
+        {
+            return Result.success(loggedInUser);
+        }
+        else
+        {
+            return Result.error("账号或密码不正确!");
+        }
+    }
+
     //修改密码
     @PutMapping("/updateById")
     public Result updateById(@RequestBody User user){
@@ -36,7 +50,6 @@ public class UserController {
         userService.deleteById(id);
         return Result.success();
     }
-
 
     //查询所有信息
     @GetMapping("/selectAll")

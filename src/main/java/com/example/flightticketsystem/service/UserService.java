@@ -5,7 +5,6 @@ import com.example.flightticketsystem.entity.User;
 import com.example.flightticketsystem.mapper.UserMapper;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 
@@ -35,6 +34,13 @@ public class UserService {
         return userMapper.selectById(id);
     }
 
-
+    public User authenticateUser(String id, String password) {
+        User user = userMapper.selectById(id);
+        if (user != null && user.getPassword().equals(password))
+        {
+            return user;
+        }
+        return null;
+    }
 
 }

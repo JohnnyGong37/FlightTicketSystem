@@ -25,6 +25,12 @@ public class Result {
         return result;
     }
 
+    public static Result error(Object data) {
+        Result result = error();
+        result.setData(data);
+        return result;
+    }
+
     public String getCode() {
         return code;
     }
