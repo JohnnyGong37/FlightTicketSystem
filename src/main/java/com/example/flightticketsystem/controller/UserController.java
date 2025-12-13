@@ -19,8 +19,15 @@ public class UserController {
     //注册用户
     @PostMapping("/addUser")
     public Result addUser(@RequestBody User user){
-        userService.addUser(user);
-        return Result.success();
+        User signUpUser=userService.selectById(user.getId());
+        if(signUpUser==null){
+            userService.addUser(user);
+            return Result.success();
+        }
+        else {
+            return Result.error("该用户已注册!");
+        }
+
     }
 
     //登录验证
