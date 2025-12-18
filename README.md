@@ -1,91 +1,90 @@
-# FlightTicketSystem - 机票系统后端API文档
+# FlightTicketSystem 后端API文档
 
-## 项目概述
+## 服务器信息
+- 本地地址：http://localhost:8888
+- 所有数据类型：application/json
 
-FlightTicketSystem 是一个基于 Spring Boot 3.4.12 开发的机票系统后端服务，使用 Java 21 构建。该项目提供了用户管理相关的 RESTful API 接口。
-
-## 技术栈
-
-- **框架**: Spring Boot 3.4.12
-- **Java版本**: Java 21
-- **数据库**: MySQL 8.0.18
-- **ORM框架**: MyBatis 3.0.5
-- **构建工具**: Maven
-
-## 项目结构
-
-```
-src/main/java/com/example/flightticketsystem/
-├── controller/          # 控制器层
-│   ├── UserController.java   # 用户管理接口
-│   └── WebController.java     # 基础Web接口
-├── entity/             # 实体类
-│   └── User.java              # 用户实体
-├── service/            # 服务层
-│   └── UserService.java       # 用户服务
-├── mapper/             # 数据访问层
-│   └── UserMapper.java        # 用户数据映射
-├── common/             # 通用类
-│   └── Result.java            # 统一响应结果
-└── FlightTicketSystemApplication.java  # 启动类
-```
-
-## 数据库设计
-
-### 用户表 (user)
-
-| 字段名 | 类型 | 约束 | 描述 |
-|--------|------|------|------|
-| id | varchar(50) | PRIMARY KEY | 用户ID（邮箱格式） |
-| password | varchar(45) | NOT NULL | 用户密码 |
-
-## API接口文档
-
-### 基础信息
-
-- **基础URL**: `http://localhost:8080`
-- **响应格式**: JSON
-- **字符编码**: UTF-8
-
-### 通用响应格式
-
-所有接口返回统一的响应格式：
-
+## 返回格式
 ```json
 {
-  "code": "200",
-  "msg": "请求成功",
-  "data": {}
+  "code": "200",     // 状态码：200成功，500错误
+  "msg": "请求成功",  // 消息
+  "data": {}         // 数据
 }
 ```
-
-**响应状态码说明：**
-- `200`: 请求成功
-- `500`: 系统错误
 
 ---
 
-### 1. 用户管理接口
+## 用户端接口
 
-#### 1.1 注册用户
-
-- **接口地址**: `POST /user/addUser`
-- **功能描述**: 创建新用户
-- **请求参数**:
-
+### 1. 用户注册
+- **接口：** POST `/user/addUser`
+- **描述：** 用户注册新账号
+- **请求参数：**
 ```json
 {
-  "id": "user@example.com",
-  "password": "password123"
+  "id": "user@example.com",    // 用户邮箱（作为用户ID）
+  "password": "password123"    // 用户密码
+}
+```
+- **返回示例：**
+```json
+{
+  "code": "200",
+  "msg": "请求成功",
+  "data": null
+}
+```
+- **错误返回：**
+```json
+{
+  "code": "500",
+  "msg": "系统错误",
+  "data": "该用户已注册!"
 }
 ```
 
-**参数说明：**
-- `id` (String, 必填): 用户ID，通常为邮箱格式
-- `password` (String, 必填): 用户密码
+### 2. 用户登录
+- **接口：** GET `/user/login`
+- **描述：** 用户登录验证
+- **请求参数：**
+```json
+{
+  "id": "user@example.com",    // 用户邮箱
+  "password": "password123"    // 用户密码
+}
+```
+- **返回示例：**
+```json
+{
+  "code": "200",
+  "msg": "请求成功",
+  "data": {
+    "id": "user@example.com",
+    "password": "password123"
+  }
+}
+```
+- **错误返回：**
+```json
+{
+  "code": "500",
+  "msg": "系统错误",
+  "data": "账号或密码不正确!"
+}
+```
 
-- **响应示例**:
-
+### 3. 修改密码
+- **接口：** PUT `/user/updateById`
+- **描述：** 修改用户密码
+- **请求参数：**
+```json
+{
+  "id": "user@example.com",    // 用户邮箱
+  "password": "newpassword123" // 新密码
+}
+```
+- **返回示例：**
 ```json
 {
   "code": "200",
@@ -94,107 +93,141 @@ src/main/java/com/example/flightticketsystem/
 }
 ```
 
-#### 1.2 修改密码
+---
 
-- **接口地址**: `PUT /user/updateById`
-- **功能描述**: 更新用户密码
-- **请求参数**:
+## 航班管理接口
 
-```json
-{
-  "id": "user@example.com",
-  "password": "newpassword123"
-}
+### 4. 航班查询
+- **接口：** GET `/ticket/search`
+- **描述：** 根据条件查询航班
+- **请求参数：**
 ```
-
-**参数说明：**
-- `id` (String, 必填): 用户ID
-- `password` (String, 必填): 新密码
-
-- **响应示例**:
-
-```json
-{
-  "code": "200",
-  "msg": "请求成功",
-  "data": null
-}
+?departureLocation=北京&arrivalLocation=上海&departureDate=2025-12-25
 ```
-
-#### 1.3 删除用户
-
-- **接口地址**: `DELETE /user/deleteById/{id}`
-- **功能描述**: 根据用户ID删除用户
-- **路径参数**:
-- `id` (String, 必填): 要删除的用户ID
-
-- **响应示例**:
-
-```json
-{
-  "code": "200",
-  "msg": "请求成功",
-  "data": null
-}
-```
-
-#### 1.4 查询所有用户
-
-- **接口地址**: `GET /user/selectAll`
-- **功能描述**: 获取所有用户信息
-- **请求参数**: 无
-
-- **响应示例**:
-
+- **参数说明：**
+  - `departureLocation` (String) - 出发地
+  - `arrivalLocation` (String) - 目的地  
+  - `departureDate` (String) - 出发日期 (YYYY-MM-DD格式)
+- **返回示例：**
 ```json
 {
   "code": "200",
   "msg": "请求成功",
   "data": [
     {
-      "id": "123@163.com",
-      "password": "123"
-    },
-    {
-      "id": "123@qq.com",
-      "password": "123"
+      "flightNumber": "CA1234",
+      "departureLocation": "北京",
+      "arrivalLocation": "上海",
+      "departureDate": "2025-12-25",
+      "departureTime": "08:00",
+      "price": 1200
     }
   ]
 }
 ```
+- **错误返回：**
+```json
+{
+  "code": "500",
+  "msg": "系统错误",
+  "data": "未查询到符合条件的机票!"
+}
+```
 
-#### 1.5 根据ID查询用户
-
-- **接口地址**: `GET /user/selectById/{id}`
-- **功能描述**: 根据用户ID查询用户信息
-- **路径参数**:
-- `id` (String, 必填): 用户ID
-
-- **响应示例**:
-
+### 5. 购买机票
+- **接口：** POST `/ticket/buy/{flightNumber}`
+- **描述：** 购买指定航班机票
+- **路径参数：** `flightNumber` - 航班号
+- **请求参数：**
+```
+?userId=user@example.com
+```
+- **参数说明：**
+  - `userId` (String) - 用户邮箱
+- **返回示例：**
 ```json
 {
   "code": "200",
   "msg": "请求成功",
-  "data": {
-    "id": "123@163.com",
-    "password": "123"
-  }
+  "data": "购票成功"
+}
+```
+
+### 6. 取消订单
+- **接口：** DELETE `/ticket/cancel/{orderId}`
+- **描述：** 取消机票订单
+- **路径参数：** `orderId` - 订单ID
+- **返回示例：**
+```json
+{
+  "code": "200",
+  "msg": "请求成功",
+  "data": "取消成功"
 }
 ```
 
 ---
 
-### 2. 基础Web接口
+## 管理员接口
 
-#### 2.1 Hello World
+### 7. 获取所有用户
+- **接口：** GET `/user/selectAll`
+- **描述：** 获取所有用户信息（管理员权限）
+- **返回示例：**
+```json
+{
+  "code": "200",
+  "msg": "请求成功",
+  "data": [
+    {
+      "id": "user1@example.com",
+      "password": "password1"
+    },
+    {
+      "id": "user2@example.com", 
+      "password": "password2"
+    }
+  ]
+}
+```
 
-- **接口地址**: `GET /hello`
-- **功能描述**: 系统健康检查接口
-- **请求参数**: 无
+### 8. 根据ID查询用户
+- **接口：** GET `/user/selectById/{id}`
+- **描述：** 根据用户ID查询用户信息
+- **路径参数：** `id` - 用户邮箱
+- **返回示例：**
+```json
+{
+  "code": "200",
+  "msg": "请求成功",
+  "data": {
+    "id": "user@example.com",
+    "password": "password123"
+  }
+}
+```
 
-- **响应示例**:
+### 9. 删除用户
+- **接口：** DELETE `/user/deleteById/{id}`
+- **描述：** 删除指定用户（管理员权限）
+- **路径参数：** `id` - 用户邮箱
+- **返回示例：**
+```json
+{
+  "code": "200",
+  "msg": "请求成功",
+  "data": null
+}
+```
 
+---
+
+## 测试接口
+
+### 10. Hello测试
+- **接口：** GET `/hello`
+- **描述：** 测试服务器连接
+- **返回示例：**
 ```json
 {
   "code": "200",
@@ -203,75 +236,94 @@ src/main/java/com/example/flightticketsystem/
 }
 ```
 
-## 环境配置
-
-### 数据库配置
-
-1. 创建数据库：`flight`
-2. 执行 `flight.sql` 文件创建表结构
-3. 配置 `application.properties` 或 `application.yml` 连接数据库
-
-### 示例数据
-
-系统预置了以下测试用户：
-- `123@163.com` / `123`
-- `123@qq.com` / `123`
-- `789@qq.com` / `789`
-
-## 运行说明
-
-### 启动项目
-
-```bash
-# 使用Maven启动
-mvn spring-boot:run
-
-# 或者打包后运行
-mvn clean package
-java -jar target/FlightTicketSystem-0.0.1-SNAPSHOT.jar
+### 11. 测试接口
+- **接口：** GET `/test`
+- **描述：** 测试接口（不依赖数据库）
+- **返回示例：**
+```json
+{
+  "code": "200",
+  "msg": "请求成功",
+  "data": "Test endpoint without database"
+}
 ```
 
-### 默认端口
+---
 
-- **服务端口**: 8080
+## 数据库表结构
 
-## 接口测试示例
+### 用户表 (user)
+- `id` VARCHAR(255) - 用户邮箱（主键）
+- `password` VARCHAR(255) - 用户密码
+
+### 航班表 (ticket)
+- `flight_number` VARCHAR(255) - 航班号（主键）
+- `departure_location` VARCHAR(255) - 出发地
+- `arrival_location` VARCHAR(255) - 目的地
+- `departure_date` DATE - 出发日期
+- `departure_time` TIME - 出发时间
+- `price` DECIMAL(10,2) - 价格
+
+### 订单表 (orders)
+- `id` VARCHAR(255) - 订单ID（主键）
+- `user_id` VARCHAR(255) - 用户ID
+- `flight_number` VARCHAR(255) - 航班号
+- `departure_date` DATE - 出发日期
+- `departure_time` TIME - 出发时间
+- `departure_location` VARCHAR(255) - 出发地
+- `arrival_location` VARCHAR(255) - 目的地
+- `order_time` DATETIME - 下单时间
+- `status` VARCHAR(50) - 订单状态
+
+---
+
+## 错误码说明
+
+- **200** - 请求成功
+- **500** - 系统错误（包括数据库错误、业务逻辑错误等）
+
+---
+
+## 技术栈
+
+- **框架**: Spring Boot 3.4.12
+- **Java版本**: Java 24
+- **数据库**: MySQL 8.0
+- **ORM框架**: MyBatis 3.0.5
+- **构建工具**: Maven
+
+---
+
+## 注意事项
+
+1. 所有接口都返回统一的JSON格式
+2. 用户ID使用邮箱作为唯一标识
+3. 密码在数据库中以明文存储（生产环境建议加密）
+4. 接口支持跨域请求
+5. 服务器端口：8888
+6. 数据库名称：flight
+7. 数据库连接需要配置正确的用户名和密码
+
+---
+
+## 快速测试
 
 ### 使用curl测试
 
 ```bash
 # 健康检查
-curl -X GET http://localhost:8080/hello
+curl -X GET http://localhost:8888/hello
 
-# 注册用户
-curl -X POST http://localhost:8080/user/addUser \
+# 用户注册
+curl -X POST http://localhost:8888/user/addUser \
   -H "Content-Type: application/json" \
   -d '{"id":"test@example.com","password":"test123"}'
 
-# 查询所有用户
-curl -X GET http://localhost:8080/user/selectAll
-
-# 根据ID查询用户
-curl -X GET http://localhost:8080/user/selectById/test@example.com
-
-# 更新用户密码
-curl -X PUT http://localhost:8080/user/updateById \
+# 用户登录
+curl -X GET http://localhost:8888/user/login \
   -H "Content-Type: application/json" \
-  -d '{"id":"test@example.com","password":"newpassword"}'
+  -d '{"id":"test@example.com","password":"test123"}'
 
-# 删除用户
-curl -X DELETE http://localhost:8080/user/deleteById/test@example.com
+# 航班查询
+curl -X GET "http://localhost:8888/ticket/search?departureLocation=北京&arrivalLocation=上海&departureDate=2025-12-25"
 ```
-
-## 注意事项
-
-1. 用户ID作为主键，必须唯一
-2. 密码字段目前为明文存储，生产环境建议加密处理
-3. 接口未添加身份验证和权限控制
-4. 建议在生产环境中添加参数验证和异常处理
-
-## 开发团队
-
-- 项目名称: FlightTicketSystem
-- 版本: 0.0.1-SNAPSHOT
-- 开发框架: Spring Boot

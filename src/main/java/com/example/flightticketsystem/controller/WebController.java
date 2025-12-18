@@ -10,5 +10,9 @@ public class WebController {
     public Result hello() {
         return Result.success("helloworld");
     }
-
+    
+    @GetMapping("/test")
+    public Result test() {
+        return Result.success("Test endpoint without database");
+    }
 }

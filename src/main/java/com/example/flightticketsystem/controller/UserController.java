@@ -31,7 +31,7 @@ public class UserController {
     }
 
     //登录验证
-    @GetMapping("/login")
+    @PostMapping("/login")
     public Result login(@RequestBody User user) {
         User loggedInUser = userService.authenticateUser(user.getId(), user.getPassword());
         if (loggedInUser != null)

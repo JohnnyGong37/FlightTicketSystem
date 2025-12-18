@@ -4,17 +4,9 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.example.flightticketsystem.mapper.OrderMapper">
 
-    <select id="selectById" resultType="com.example.flightticketsystem.entity.Order">
-        SELECT * FROM orders WHERE id = #{id}
-    </select>
-
     <select id="selectByTicketId" resultType="com.example.flightticketsystem.entity.Order">
         SELECT * FROM orders WHERE ticket_id = #{ticketId}
     </select>
 
-    <insert id="insert" parameterType="com.example.flightticketsystem.entity.Order">
-        INSERT INTO orders (id, user_id, flight_number, departure_date, departure_time, departure_location, arrival_location, order_time, status)
-        VALUES (#{id}, #{userId}, #{flightNumber}, #{departureDate}, #{departureTime}, #{departureLocation}, #{arrivalLocation}, #{orderTime}, #{status})
-    </insert>
-
+    
 </mapper>
