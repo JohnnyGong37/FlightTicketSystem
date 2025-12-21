@@ -13,14 +13,14 @@ public class Ticket {
     private LocalTime arrivalTime; // 降落时间
     private String departureLocation; // 起飞地点
     private String arrivalLocation; // 降落地点
-    private int numbers;// 余票数量
+    private int remainingSeats; // 余票数量
 
-    public int getNumbers() {
-        return numbers;
+    public int getRemainingSeats() {
+        return remainingSeats;
     }
 
-    public void setNumbers(int numbers) {
-        this.numbers = numbers;
+    public void setRemainingSeats(int remainingSeats) {
+        this.remainingSeats = remainingSeats;
     }
 
     public String getFlightNumber() {

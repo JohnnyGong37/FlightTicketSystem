@@ -8,4 +8,8 @@
         SELECT * FROM ticket WHERE departure_location = #{departureLocation} AND arrival_location = #{arrivalLocation} AND departure_date = #{departureDate}
     </select>
 
+    <update id="updateRemainingSeats">
+        UPDATE ticket SET remaining_seats = #{remainingSeats} WHERE flight_number = #{flightNumber}
+    </update>
+
 </mapper>

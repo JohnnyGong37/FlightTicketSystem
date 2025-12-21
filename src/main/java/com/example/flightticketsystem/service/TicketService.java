@@ -26,6 +26,12 @@ public class TicketService {
     // 买票
     public Order buyTicket(String flightNumber, String userId) {
         Ticket ticket = ticketMapper.selectById(flightNumber);
+        if (ticket.getRemainingSeats() <= 0) {
+            throw new RuntimeException("该航班余票已售罄，无法订票");
+        }
+        // 更新余票数量
+        ticket.setRemainingSeats(ticket.getRemainingSeats() - 1);
+        ticketMapper.update(ticket);
         Order order = new Order();
         order.setId("O" + System.currentTimeMillis()); // 生成订单ID
         order.setUserId(userId); // 设置当前登录用户的ID
