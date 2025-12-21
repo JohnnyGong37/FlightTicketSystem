@@ -1,3 +1,4 @@
+// AdminMapper.java - 添加查询所有订单的方法
 package com.example.flightticketsystem.mapper;
 
 import com.example.flightticketsystem.entity.Admin;
@@ -28,4 +29,6 @@ public interface AdminMapper {
 
     @Select("SELECT COUNT(*) FROM ticket WHERE flight_number = #{flightNumber}")
     int checkFlightExists(String flightNumber);
+
+    List<Order> selectAllOrders();
 }

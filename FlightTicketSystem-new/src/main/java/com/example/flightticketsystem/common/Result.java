@@ -25,6 +25,13 @@ public class Result {
         return result;
     }
 
+    public static Result error(String msg) {
+        Result result = new Result();
+        result.setCode("500");
+        result.setMsg(msg);
+        return result;
+    }
+
     public static Result error(Object data) {
         Result result = error();
         result.setData(data);

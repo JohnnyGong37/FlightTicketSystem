@@ -1,3 +1,4 @@
+// AdminService.java - 添加查询所有订单的方法
 package com.example.flightticketsystem.service;
 
 import com.example.flightticketsystem.entity.Admin;
@@ -9,6 +10,8 @@ import com.example.flightticketsystem.mapper.TicketMapper;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 public class AdminService {
@@ -72,5 +75,10 @@ public class AdminService {
 
         // 删除订单
         return adminMapper.deleteOrderById(orderId);
+    }
+
+    // 查询所有订单
+    public List<Order> getAllOrders() {
+        return adminMapper.selectAllOrders();
     }
 }

@@ -1,11 +1,15 @@
+// AdminController.java - 添加查询所有订单的接口
 package com.example.flightticketsystem.controller;
 
 import com.example.flightticketsystem.common.Result;
 import com.example.flightticketsystem.entity.Admin;
+import com.example.flightticketsystem.entity.Order;
 import com.example.flightticketsystem.entity.Ticket;
 import com.example.flightticketsystem.service.AdminService;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/admin")
@@ -72,6 +76,22 @@ public class AdminController {
             }
         } catch (Exception e) {
             return Result.error(e.getMessage());
+        }
+    }
+
+    // 查询显示所有订单
+    @GetMapping("/orders/all")
+    public Result getAllOrders() {
+        try {
+            List<Order> orders = adminService.getAllOrders();
+            if (orders == null || orders.isEmpty()) {
+                // 修改这里：只传一个参数
+                return Result.success("暂无订单数据");
+            }
+            // 修改这里：只传一个参数
+            return Result.success(orders);
+        } catch (Exception e) {
+            return Result.error("查询订单失败: " + e.getMessage());
         }
     }
 }

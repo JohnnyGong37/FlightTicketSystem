@@ -4,4 +4,9 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.example.flightticketsystem.mapper.AdminMapper">
 
+    <!-- 查询所有订单 -->
+    <select id="selectAllOrders" resultType="com.example.flightticketsystem.entity.Order">
+        SELECT * FROM orders ORDER BY order_time DESC
+    </select>
+
 </mapper>
