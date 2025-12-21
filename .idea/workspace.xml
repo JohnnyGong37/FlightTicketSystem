@@ -4,10 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="92b9237c-3911-4a1d-85d3-f86ecb0ba849" name="更改" comment="修改">
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+    <list default="true" id="92b9237c-3911-4a1d-85d3-f86ecb0ba849" name="更改" comment="更正退票">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flightticketsystem/entity/Ticket.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/flightticketsystem/entity/Ticket.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flightticketsystem/service/TicketService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/flightticketsystem/service/TicketService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -125,7 +124,7 @@
       <workItem from="1765619742606" duration="1317000" />
       <workItem from="1766313816418" duration="452000" />
       <workItem from="1766314309281" duration="40000" />
-      <workItem from="1766319868333" duration="236000" />
+      <workItem from="1766319868333" duration="1356000" />
     </task>
     <task id="LOCAL-00001" summary="修改">
       <option name="closed" value="true" />
@@ -151,7 +150,23 @@
       <option name="project" value="LOCAL" />
       <updated>1765621008525</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="更正退票">
+      <option name="closed" value="true" />
+      <created>1766320267629</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1766320267629</updated>
+    </task>
+    <task id="LOCAL-00005" summary="更正退票">
+      <option name="closed" value="true" />
+      <created>1766320310136</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1766320310136</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -159,7 +174,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="修改" />
-    <option name="LAST_COMMIT_MESSAGE" value="修改" />
+    <MESSAGE value="更正退票" />
+    <option name="LAST_COMMIT_MESSAGE" value="更正退票" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

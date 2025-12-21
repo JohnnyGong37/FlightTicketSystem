@@ -37,6 +37,7 @@ public class TicketService {
         order.setOrderTime(LocalDateTime.now()); // 预定时间
         order.setStatus("已预订");
 
+
         orderMapper.insert(order);
         return order;
     }
