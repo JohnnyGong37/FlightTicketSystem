@@ -16,7 +16,7 @@ public interface OrderMapper {
             + "VALUES (#{id}, #{userId}, #{flightNumber}, #{departureDate}, #{departureTime}, #{departureLocation}, #{arrivalLocation}, #{orderTime}, #{status})")
     void insert(Order order);
 
-    @Delete("DELETE FROM orders WHERE id = #{id}")
+    @Delete("DELETE FROM orders WHERE id = #{orderid}")
     void delete(Order order);
 
     @Select("SELECT * FROM orders WHERE user_id = #{userId}")

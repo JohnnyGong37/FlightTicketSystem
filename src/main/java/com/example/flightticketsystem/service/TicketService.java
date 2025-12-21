@@ -45,6 +45,6 @@ public class TicketService {
     public String cancelTicket(String orderId) {
         Order order = orderMapper.selectById(orderId);
         orderMapper.delete(order);
-        return "预订成功!";
+        return "退票成功!";
     }
 }
