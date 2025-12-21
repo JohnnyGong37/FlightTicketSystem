@@ -2,7 +2,6 @@ package com.example.flightticketsystem.controller;
 
 import com.example.flightticketsystem.common.Result;
 import com.example.flightticketsystem.entity.Admin;
-import com.example.flightticketsystem.entity.User;
 import com.example.flightticketsystem.service.AdminService;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.PostMapping;
