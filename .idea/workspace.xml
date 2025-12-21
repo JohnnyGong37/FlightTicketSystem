@@ -4,8 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="92b9237c-3911-4a1d-85d3-f86ecb0ba849" name="更改" comment="增加显示余票量">
-      <change beforePath="$PROJECT_DIR$/src/main/resources/mapper/UserMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/mapper/UserMapper.xml" afterDir="false" />
+    <list default="true" id="92b9237c-3911-4a1d-85d3-f86ecb0ba849" name="更改" comment="增加管理员登录验证">
+      <change beforePath="$PROJECT_DIR$/src/main/resources/mapper/AdminMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/mapper/AdminMapper.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -122,7 +122,7 @@
       <workItem from="1765619742606" duration="1317000" />
       <workItem from="1766313816418" duration="452000" />
       <workItem from="1766314309281" duration="40000" />
-      <workItem from="1766319868333" duration="3159000" />
+      <workItem from="1766319868333" duration="3586000" />
     </task>
     <task id="LOCAL-00001" summary="修改">
       <option name="closed" value="true" />
@@ -180,7 +180,31 @@
       <option name="project" value="LOCAL" />
       <updated>1766321983884</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="增加显示余票量">
+      <option name="closed" value="true" />
+      <created>1766323053359</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1766323053359</updated>
+    </task>
+    <task id="LOCAL-00009" summary="增加管理员登录验证">
+      <option name="closed" value="true" />
+      <created>1766323075868</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1766323075868</updated>
+    </task>
+    <task id="LOCAL-00010" summary="增加管理员登录验证">
+      <option name="closed" value="true" />
+      <created>1766323160800</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1766323160800</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -190,7 +214,8 @@
     <MESSAGE value="修改" />
     <MESSAGE value="更正退票" />
     <MESSAGE value="增加显示余票量" />
-    <option name="LAST_COMMIT_MESSAGE" value="增加显示余票量" />
+    <MESSAGE value="增加管理员登录验证" />
+    <option name="LAST_COMMIT_MESSAGE" value="增加管理员登录验证" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
