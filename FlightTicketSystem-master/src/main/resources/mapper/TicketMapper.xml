@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.flightticketsystem.mapper.TicketMapper">
+
+    <select id="selectByConditions" resultType="com.example.flightticketsystem.entity.Ticket">
+        SELECT * FROM ticket WHERE departure_location = #{departureLocation} AND arrival_location = #{arrivalLocation} AND departure_date = #{departureDate}
+    </select>
+
+    <update id="update" parameterType="com.example.flightticketsystem.entity.Ticket">
+        UPDATE ticket SET remaining_seats = #{remainingSeats} WHERE flight_number = #{flightNumber}
+    </update>
+
+</mapper>
