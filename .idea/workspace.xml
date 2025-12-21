@@ -4,11 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="92b9237c-3911-4a1d-85d3-f86ecb0ba849" name="更改" comment="更正退票">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flightticketsystem/entity/Ticket.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/flightticketsystem/entity/Ticket.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flightticketsystem/mapper/TicketMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/flightticketsystem/mapper/TicketMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flightticketsystem/service/TicketService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/flightticketsystem/service/TicketService.java" afterDir="false" />
+    <list default="true" id="92b9237c-3911-4a1d-85d3-f86ecb0ba849" name="更改" comment="增加显示余票量">
+      <change beforePath="$PROJECT_DIR$/src/main/resources/mapper/UserMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/mapper/UserMapper.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -24,8 +21,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Interface" />
         <option value="Class" />
+        <option value="Interface" />
       </list>
     </option>
   </component>
@@ -125,7 +122,7 @@
       <workItem from="1765619742606" duration="1317000" />
       <workItem from="1766313816418" duration="452000" />
       <workItem from="1766314309281" duration="40000" />
-      <workItem from="1766319868333" duration="1999000" />
+      <workItem from="1766319868333" duration="3159000" />
     </task>
     <task id="LOCAL-00001" summary="修改">
       <option name="closed" value="true" />
@@ -175,7 +172,15 @@
       <option name="project" value="LOCAL" />
       <updated>1766321448826</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="增加显示余票量">
+      <option name="closed" value="true" />
+      <created>1766321983884</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1766321983884</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -184,7 +189,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="修改" />
     <MESSAGE value="更正退票" />
-    <option name="LAST_COMMIT_MESSAGE" value="更正退票" />
+    <MESSAGE value="增加显示余票量" />
+    <option name="LAST_COMMIT_MESSAGE" value="增加显示余票量" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
