@@ -120,7 +120,10 @@
       "arrivalLocation": "上海",
       "departureDate": "2025-12-25",
       "departureTime": "08:00",
-      "price": 1200
+      "arrivalDate": "2025-12-25",
+      "arrivalTime": "10:30",
+      "price": 1200,
+      "remainingSeats": 50
     }
   ]
 }
@@ -144,12 +147,34 @@
 ```
 - **参数说明：**
   - `userId` (String) - 用户邮箱
+- **业务逻辑：**
+  - 系统会检查航班余票数量
+  - 如果余票不足，会返回错误信息
+  - 购票成功后会自动减少余票数量
 - **返回示例：**
 ```json
 {
   "code": "200",
   "msg": "请求成功",
-  "data": "购票成功"
+  "data": {
+    "id": "O1766045961891",
+    "userId": "user@example.com",
+    "flightNumber": "CA1234",
+    "departureDate": "2025-12-25",
+    "departureTime": "08:00",
+    "departureLocation": "北京",
+    "arrivalLocation": "上海",
+    "orderTime": "2025-12-21T10:30:00",
+    "status": "已预订"
+  }
+}
+```
+- **错误返回（余票不足）：**
+```json
+{
+  "code": "500",
+  "msg": "系统错误",
+  "data": "该航班余票已售罄，无法订票"
 }
 ```
 
@@ -170,7 +195,151 @@
 
 ## 管理员接口
 
-### 7. 获取所有用户
+### 7. 管理员登录
+- **接口：** POST `/admin/login`
+- **描述：** 管理员登录验证
+- **请求参数：**
+```json
+{
+  "id": "admin",           // 管理员ID
+  "password": "admin123"   // 管理员密码
+}
+```
+- **返回示例：**
+```json
+{
+  "code": "200",
+  "msg": "请求成功",
+  "data": {
+    "id": "admin",
+    "password": "admin123"
+  }
+}
+```
+- **错误返回：**
+```json
+{
+  "code": "500",
+  "msg": "系统错误",
+  "data": "账号或密码不正确!"
+}
+```
+
+### 8. 添加航班
+- **接口：** POST `/admin/flight/add`
+- **描述：** 管理员添加新航班
+- **请求参数：**
+```json
+{
+  "flightNumber": "CA5678",        // 航班号（必填）
+  "price": 1500,                   // 票价（必填，必须大于0）
+  "departureDate": "2025-12-30",   // 起飞日期（必填）
+  "arrivalDate": "2025-12-30",     // 到达日期
+  "departureTime": "14:00",        // 起飞时间
+  "arrivalTime": "16:30",          // 到达时间
+  "departureLocation": "北京",      // 起飞地点（必填）
+  "arrivalLocation": "深圳",        // 到达地点（必填）
+  "remainingSeats": 100             // 余票数量（可选，默认100）
+}
+```
+- **业务逻辑：**
+  - 验证所有必填字段
+  - 检查航班号是否已存在
+  - 如果未设置余票数量，默认设为100
+- **返回示例：**
+```json
+{
+  "code": "200",
+  "msg": "请求成功",
+  "data": "航班添加成功"
+}
+```
+- **错误返回：**
+```json
+{
+  "code": "500",
+  "msg": "系统错误",
+  "data": "航班号 CA5678 已存在"
+}
+```
+
+### 9. 删除订单
+- **接口：** DELETE `/admin/order/delete/{orderId}`
+- **描述：** 管理员删除指定订单
+- **路径参数：** `orderId` - 订单ID
+- **业务逻辑：**
+  - 检查订单是否存在
+  - 如果订单状态为"已预订"，自动释放座位（增加余票数量）
+  - 删除订单记录
+- **返回示例：**
+```json
+{
+  "code": "200",
+  "msg": "请求成功",
+  "data": "订单删除成功"
+}
+```
+- **错误返回：**
+```json
+{
+  "code": "500",
+  "msg": "系统错误",
+  "data": "订单 O1766045961891 不存在"
+}
+```
+
+### 10. 查询所有订单
+- **接口：** GET `/admin/orders/all`
+- **描述：** 管理员查询显示所有订单信息
+- **返回示例：**
+```json
+{
+  "code": "200",
+  "msg": "请求成功",
+  "data": [
+    {
+      "id": "O1766045961891",
+      "userId": "user@example.com",
+      "flightNumber": "CA1234",
+      "departureDate": "2025-12-25",
+      "departureTime": "08:00",
+      "departureLocation": "北京",
+      "arrivalLocation": "上海",
+      "orderTime": "2025-12-21T10:30:00",
+      "status": "已预订"
+    },
+    {
+      "id": "O1766045987654",
+      "userId": "user2@example.com", 
+      "flightNumber": "CA5678",
+      "departureDate": "2025-12-30",
+      "departureTime": "14:00",
+      "departureLocation": "北京",
+      "arrivalLocation": "深圳",
+      "orderTime": "2025-12-21T11:45:00",
+      "status": "已预订"
+    }
+  ]
+}
+```
+- **空数据返回：**
+```json
+{
+  "code": "200",
+  "msg": "请求成功",
+  "data": "暂无订单数据"
+}
+```
+- **错误返回：**
+```json
+{
+  "code": "500",
+  "msg": "系统错误",
+  "data": "查询订单失败: 数据库连接异常"
+}
+```
+
+### 11. 获取所有用户
 - **接口：** GET `/user/selectAll`
 - **描述：** 获取所有用户信息（管理员权限）
 - **返回示例：**
@@ -191,7 +360,7 @@
 }
 ```
 
-### 8. 根据ID查询用户
+### 12. 根据ID查询用户
 - **接口：** GET `/user/selectById/{id}`
 - **描述：** 根据用户ID查询用户信息
 - **路径参数：** `id` - 用户邮箱
@@ -207,7 +376,7 @@
 }
 ```
 
-### 9. 删除用户
+### 13. 删除用户
 - **接口：** DELETE `/user/deleteById/{id}`
 - **描述：** 删除指定用户（管理员权限）
 - **路径参数：** `id` - 用户邮箱
@@ -224,7 +393,7 @@
 
 ## 测试接口
 
-### 10. Hello测试
+### 14. Hello测试
 - **接口：** GET `/hello`
 - **描述：** 测试服务器连接
 - **返回示例：**
@@ -236,7 +405,7 @@
 }
 ```
 
-### 11. 测试接口
+### 15. 测试接口
 - **接口：** GET `/test`
 - **描述：** 测试接口（不依赖数据库）
 - **返回示例：**
@@ -262,7 +431,10 @@
 - `arrival_location` VARCHAR(255) - 目的地
 - `departure_date` DATE - 出发日期
 - `departure_time` TIME - 出发时间
+- `arrival_date` DATE - 到达日期
+- `arrival_time` TIME - 到达时间
 - `price` DECIMAL(10,2) - 价格
+- `remaining_seats` INT - 余票数量
 
 ### 订单表 (orders)
 - `id` VARCHAR(255) - 订单ID（主键）
@@ -326,4 +498,30 @@ curl -X GET http://localhost:8888/user/login \
 
 # 航班查询
 curl -X GET "http://localhost:8888/ticket/search?departureLocation=北京&arrivalLocation=上海&departureDate=2025-12-25"
+
+# 管理员登录
+curl -X POST http://localhost:8888/admin/login \
+  -H "Content-Type: application/json" \
+  -d '{"id":"admin","password":"admin123"}'
+
+# 管理员添加航班
+curl -X POST http://localhost:8888/admin/flight/add \
+  -H "Content-Type: application/json" \
+  -d '{
+    "flightNumber": "CA5678",
+    "price": 1500,
+    "departureDate": "2025-12-30",
+    "arrivalDate": "2025-12-30",
+    "departureTime": "14:00",
+    "arrivalTime": "16:30",
+    "departureLocation": "北京",
+    "arrivalLocation": "深圳",
+    "remainingSeats": 100
+  }'
+
+# 管理员删除订单
+curl -X DELETE http://localhost:8888/admin/order/delete/O1766045961891
+
+# 管理员查询所有订单
+curl -X GET http://localhost:8888/admin/orders/all
 ```
